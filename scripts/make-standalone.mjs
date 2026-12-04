@@ -33,6 +33,9 @@ standalone = standalone.replace(
 );
 
 fs.writeFileSync(path.join(rootDir, 'index.html'), standalone, 'utf8');
-fs.writeFileSync(path.join(distDir, 'index.html'), standalone, 'utf8');
+
+// In dist/, Vite copies public/* to dist/ root rather than dist/public/
+const distStandalone = standalone.replace(/\.\/public\//g, './');
+fs.writeFileSync(path.join(distDir, 'index.html'), distStandalone, 'utf8');
 
 console.log('Generated standalone index.html for direct file:// viewing.');
