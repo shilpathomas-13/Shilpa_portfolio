@@ -1,3 +1,5 @@
+import portraitImage from '../assets/shilpa-thomas.jpeg';
+
 /**
  * Central Portfolio Content Configuration
  * ---------------------------------------------------------------------------
@@ -143,7 +145,7 @@ export const FACULTY_PROFILE: FacultyProfile = {
   location: 'Thiruvananthapuram, Kerala, India',
   email: 'shilpathomas13@gmail.com',
   portrait: {
-    src: '/images/shilpa-thomas.jpeg',
+    src: portraitImage,
     alt: 'Portrait of Shilpa M. Thomas, Assistant Professor in the Department of Information Technology',
   },
   hero: {
