@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #231e1a;
+    background-color: #f7f3ec;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Ensure anchored sections clear the sticky editorial navigation bar */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* High-visibility keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid #9e472a;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Subtle warm paper grain overlay — restrained, non-distracting */
+.paper-grain {
+  background-image: radial-gradient(rgba(35, 30, 26, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Accessible entrance reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
